@@ -21,5 +21,7 @@ venv/
 ENV/ 
 env.bak/ 
 venv.bak/ 
+backend/.coverage
+clean-test-course/
 
 test*.sh
