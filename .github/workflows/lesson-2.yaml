@@ -21,7 +21,7 @@ jobs:
       - name: '**PLACEHOLDER** Deploy to Elastic Beanstalk'
         run: echo Placeholder for Deployment
 
-  deploy:
+  unit test:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -39,5 +39,4 @@ jobs:
           coverage run -m --source=./hangry_api pytest
           coverage report
         working-directory: backend          
-  unit_test:
-    runs-on: ubuntu-latest
+        runs-on: ubuntu-latest
