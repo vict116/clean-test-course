@@ -1,12 +1,9 @@
-from api.controllers import Delivery
-from django_mock_queries.query import MockSet, MockModel
+from types import SimpleNamespace
+from api.controllers import DEFAULT_DELIVERY_FEE, Delivery
 
 def test_LotsOfItems():
   #Arrange
-  order = MockSet()
-  order.add(MockModel(quantity=5))
-  order.add(MockModel(quantity=5))
-  order.add(MockModel(quantity=5))
+  order = [SimpleNamespace(quantity=5) for _ in range(3)]
   delivery_distance = 6
   #Act
   cost = Delivery.calculate(order,delivery_distance)
@@ -15,10 +12,7 @@ def test_LotsOfItems():
 
 def test_MiddleOfTheRoadItems():
   #Arrange
-  order = MockSet()
-  order.add(MockModel(quantity=2))
-  order.add(MockModel(quantity=2))
-  order.add(MockModel(quantity=2))
+  order = [SimpleNamespace(quantity=2) for _ in range(3)]
   delivery_distance = 4
   #Act
   cost = Delivery.calculate(order,delivery_distance)
@@ -27,11 +21,9 @@ def test_MiddleOfTheRoadItems():
 
 def test_LittleItems():
   #Arrange
-  order = MockSet()
-  order.add(MockModel(quantity=3))
-  order.add(MockModel(quantity=1))
+  order = [SimpleNamespace(quantity=3), SimpleNamespace(quantity=1)]
   del_dist = 2
   #Act
   cost = Delivery.calculate(order, del_dist)
   #Assert
-  assert cost == 2.50
+  assert cost == DEFAULT_DELIVERY_FEE
