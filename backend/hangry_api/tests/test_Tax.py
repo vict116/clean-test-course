@@ -1,11 +1,10 @@
-from api.controllers import Tax
-from django_mock_queries.query import MockSet, MockModel
+from api.controllers import DEFAULT_DELIVERY_FEE, Tax
 
 def test_SimpleTax():
   #Arrange
   subtotal = 15
-  deliveryFee = 2.5
+  deliveryFee = DEFAULT_DELIVERY_FEE
   #Act
   tax = Tax.calculate(subtotal, deliveryFee)
   #Assert
-  assert tax == 1.44
+  assert tax == 1.53
